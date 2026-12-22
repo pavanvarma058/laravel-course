@@ -6,7 +6,10 @@ use Illuminate\Support\Facades\Route;
 //    return view('welcome');
 //});
 
-Route::view('/', 'welcome');
+Route::view('/', 'welcome', [
+    'greeting' => 'Hello',
+    'person' => request('person', 'World'),
+]);
 
 Route::view('/about', 'about');
 
