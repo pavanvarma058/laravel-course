@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use \Illuminate\Support\Facades\DB;
+use App\Models\Idea;
 
 //Route::get('/', function () {
 //    return view('welcome');
@@ -22,8 +24,10 @@ Route::view('/about', 'about', [
 Route::view('/contact', 'contact');
 
 Route::get('/ideas', function (){
-    $ideas = session()->get('ideas', []);
+//    $ideas = session()->get('ideas', []);
+//    $ideas = DB::table('ideas')->get();
 
+    $ideas = Idea::where('state', 'pending')->get();
 
     return view('ideas', [
         'ideas' => $ideas,
@@ -33,7 +37,12 @@ Route::get('/ideas', function (){
 Route::post('/ideas', function (){
     $idea = request('idea');
 
-    session()->push('ideas', $idea);
+//    session()->push('ideas', $idea);
+
+    Idea::create([
+        'description' => $idea,
+        'state' => 'pending',
+    ]);
     return redirect('/ideas');
 });
 
