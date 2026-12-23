@@ -11,6 +11,12 @@ Route::view('/', 'welcome', [
     'person' => request('person', 'World'),
 ]);
 
-Route::view('/about', 'about');
+Route::view('/about', 'about', [
+    'tasks' => [
+        'Finish Laravel Course',
+        'Built a project',
+        'Add it to Resume',
+    ]
+]);
 
 Route::view('/contact', 'contact');
