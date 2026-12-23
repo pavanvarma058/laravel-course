@@ -9,10 +9,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <title>{{ $title }}</title>
-
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
         <style>
             nav > a{
-                color: blue;
+                color: white;
             }
 
             .max-w-400 {
@@ -27,11 +27,12 @@
             }
         </style>
     </head>
-    <body>
+    <body class="bg-gray-700 p-6 max-w-xl mx-auto">
         <nav>
             <a href="/">Home</a>
             <a href="/about">About Us</a>
             <a href="/contact">Contact</a>
+            <a href="/ideas">Ideas</a>
         </nav>
         <main>
             {{ $slot }}
