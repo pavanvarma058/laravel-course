@@ -23,19 +23,51 @@ Route::view('/about', 'about', [
 
 Route::view('/contact', 'contact');
 
+// index
 Route::get('/ideas', function (){
 //    $ideas = session()->get('ideas', []);
 //    $ideas = DB::table('ideas')->get();
 
-    $ideas = Idea::where('state', 'pending')->get();
+//    $ideas = Idea::where('state', 'pending')->get();
+    $ideas = Idea::all();
 
-    return view('ideas', [
+    return view('ideas.index', [
         'ideas' => $ideas,
     ]);
 });
 
+// show
+Route::get('/ideas/{idea}', function (Idea $idea){
+
+//    $idea = Idea::findOrFail($id);
+
+//    if(is_null($idea)){
+//        abort(404);
+//    }
+    return view('ideas.show', [
+        'idea' => $idea,
+    ]);
+});
+
+// edit
+Route::get('/ideas/{idea}/edit', function (Idea $idea){
+    return view('ideas.edit', [
+        'idea' => $idea,
+    ]);
+});
+
+// Update
+Route::patch('/ideas/{idea}', function (Idea $idea){
+    $idea->update([
+        'description' => request('description'),
+    ]);
+
+    return redirect("/ideas/{$idea->id}");
+});
+
+// store
 Route::post('/ideas', function (){
-    $idea = request('idea');
+    $idea = request('description');
 
 //    session()->push('ideas', $idea);
 
@@ -46,7 +78,14 @@ Route::post('/ideas', function (){
     return redirect('/ideas');
 });
 
-Route::get('/delete-idea', function () {
-    session()->forget('ideas');
+// destroy
+Route::delete('/ideas/{idea}', function (Idea $idea){
+    $idea->delete();
     return redirect('/ideas');
 });
+
+//Route::get('/delete-ideas', function () {
+////    session()->forget('ideas');
+//    Idea::truncate(); // delete's all of the rows
+//    return redirect('/ideas');
+//});

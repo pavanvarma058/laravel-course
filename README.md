@@ -9,7 +9,7 @@ My practice project for learning Laravel 13. Each commit covers one lesson, so t
 | Passing data to views | Sending data from a route to a Blade view, reading query-string input with `request()` | `routes/web.php`, `resources/views/welcome.blade.php` |
 | Blade directives | Looping with `@forelse` / `@empty` | `resources/views/about.blade.php` |
 | Blade components | A shared layout with `@props` and `{{ $slot }}`, and a reusable card that merges attributes | `resources/views/components/` |
-| Forms | Handling a `POST` form, protecting it with `@csrf`, storing data in the session, redirecting | `resources/views/ideas.blade.php`, `routes/web.php` |
+| Forms | Handling a `POST` form, protecting it with `@csrf`, storing data in the session, redirecting | `resources/views/ideas/index.blade.php`, `routes/web.php` |
 
 ## Pages
 
