@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Http\Requests\IdeaRequest;
 use App\Models\Idea;
 use Illuminate\Http\Request;
 
@@ -18,10 +19,10 @@ class IdeaController extends Controller
         return view('ideas.create');
     }
 
-    public function store(){
-        request()->validate([
-            'description' => ['required', 'min:10'],
-        ]);
+    public function store(IdeaRequest $request) {
+//        request()->validate([
+//            'description' => ['required', 'min:10'],
+//        ]);
 
         $idea = request('description');
 
@@ -44,10 +45,10 @@ class IdeaController extends Controller
         ]);
     }
 
-    public function update(Idea $idea){
-        $idea->update([
-            'description' => request('description'),
-        ]);
+    public function update(IdeaRequest $request, Idea $idea){
+//        $idea->update([
+//            'description' => request('description'),
+//        ]);
 
         return redirect("/ideas/{$idea->id}");
     }
