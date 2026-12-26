@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use \Illuminate\Support\Facades\DB;
 use App\Models\Idea;
+use \App\Http\Controllers\IdeaController;
 
 //Route::get('/', function () {
 //    return view('welcome');
@@ -24,65 +25,80 @@ Route::view('/about', 'about', [
 Route::view('/contact', 'contact');
 
 // index
-Route::get('/ideas', function (){
-//    $ideas = session()->get('ideas', []);
-//    $ideas = DB::table('ideas')->get();
+Route::get('/ideas', [IdeaController::class, 'index']);
+Route::get('/ideas/create', [IdeaController::class, 'create']);
+Route::post('/ideas', [IdeaController::class, 'store']);
+Route::get('/ideas/{idea}', [IdeaController::class, 'show']);
+Route::get('/ideas/{idea}/edit', [IdeaController::class, 'edit']);
+Route::patch('/ideas/{idea}', [IdeaController::class, 'update']);
+Route::delete('/ideas/{idea}', [IdeaController::class, 'destroy']);
 
-//    $ideas = Idea::where('state', 'pending')->get();
-    $ideas = Idea::all();
 
-    return view('ideas.index', [
-        'ideas' => $ideas,
-    ]);
-});
+
+
+// Original Routes+controllers
+//Route::get('/ideas', function (){
+////    $ideas = session()->get('ideas', []);
+////    $ideas = DB::table('ideas')->get();
+//
+////    $ideas = Idea::where('state', 'pending')->get();
+//
+//});
+
+// create
+//Route::get('/ideas/create', function (){
+//    return view('ideas.create');
+//});
 
 // show
-Route::get('/ideas/{idea}', function (Idea $idea){
-
-//    $idea = Idea::findOrFail($id);
-
-//    if(is_null($idea)){
-//        abort(404);
-//    }
-    return view('ideas.show', [
-        'idea' => $idea,
-    ]);
-});
-
-// edit
-Route::get('/ideas/{idea}/edit', function (Idea $idea){
-    return view('ideas.edit', [
-        'idea' => $idea,
-    ]);
-});
-
-// Update
-Route::patch('/ideas/{idea}', function (Idea $idea){
-    $idea->update([
-        'description' => request('description'),
-    ]);
-
-    return redirect("/ideas/{$idea->id}");
-});
+//Route::get('/ideas/{idea}', function (Idea $idea){
+//
+////    $idea = Idea::findOrFail($id);
+//
+////    if(is_null($idea)){
+////        abort(404);
+////    }
+//    return view('ideas.show', [
+//        'idea' => $idea,
+//    ]);
+//});
 
 // store
-Route::post('/ideas', function (){
-    $idea = request('description');
+//Route::post('/ideas', function (){
+//    $idea = request('description');
+//
+////    session()->push('ideas', $idea);
+//
+//    Idea::create([
+//        'description' => $idea,
+//        'state' => 'pending',
+//    ]);
+//    return redirect('/ideas');
+//});
 
-//    session()->push('ideas', $idea);
+// edit
+//Route::get('/ideas/{idea}/edit', function (Idea $idea){
+//    return view('ideas.edit', [
+//        'idea' => $idea,
+//    ]);
+//});
 
-    Idea::create([
-        'description' => $idea,
-        'state' => 'pending',
-    ]);
-    return redirect('/ideas');
-});
+// Update
+//Route::patch('/ideas/{idea}', function (Idea $idea){
+//    $idea->update([
+//        'description' => request('description'),
+//    ]);
+//
+//    return redirect("/ideas/{$idea->id}");
+//});
 
 // destroy
-Route::delete('/ideas/{idea}', function (Idea $idea){
-    $idea->delete();
-    return redirect('/ideas');
-});
+//Route::delete('/ideas/{idea}', function (Idea $idea){
+//    $idea->delete();
+//    return redirect('/ideas');
+//});
+
+
 
 //Route::get('/delete-ideas', function () {
 ////    session()->forget('ideas');
