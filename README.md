@@ -21,8 +21,8 @@ My practice project for learning Laravel 13. Each commit covers one lesson, so t
 
 | Route | Description |
 | --- | --- |
-| `GET /` | Greeting page. Try `/?person=Jane` to change the name. |
-| `GET /about` | Shows a list of tasks. |
+| `GET /` | Home page, with links to create and view ideas. |
+| `GET /about` | Short description of the app. |
 | `GET /contact` | Contact page (form coming later). |
 | `GET /ideas` | Lists the saved ideas. |
 | `GET /ideas/create` | Form to add a new idea. |
