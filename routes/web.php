@@ -9,22 +9,23 @@ use \App\Http\Controllers\IdeaController;
 //    return view('welcome');
 //});
 
-Route::view('/', 'welcome', [
-    'greeting' => 'Hello',
-    'person' => request('person', 'World'),
-]);
+//Route::view('/', 'welcome', [
+//    'greeting' => 'Hello',
+//    'person' => request('person', 'World'),
+//]);
 
 Route::view('/about', 'about', [
-    'tasks' => [
-        'Finish Laravel Course',
-        'Built a project',
-        'Add it to Resume',
-    ]
+//    'tasks' => [
+//        'Finish Laravel Course',
+//        'Built a project',
+//        'Add it to Resume',
+//    ]
 ]);
 
 Route::view('/contact', 'contact');
 
 // index
+Route::get('/', function () {return view('welcome');});
 Route::get('/ideas', [IdeaController::class, 'index']);
 Route::get('/ideas/create', [IdeaController::class, 'create']);
 Route::post('/ideas', [IdeaController::class, 'store']);
