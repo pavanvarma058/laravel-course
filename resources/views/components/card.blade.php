@@ -1,3 +1,3 @@
-<div {{ $attributes->merge(['class' => 'card bg-black text-white p-4 text-center']) }}>
+<div {{ $attributes->merge(['class' => 'card bg-neutral text-neutral-content p-4 text-center']) }}>
     {{ $slot }}
 </div>

@@ -1,14 +1,12 @@
 <x-layout title="Ideas">
     @if ($ideas->count())
-        <div class="mt-6 text-white">
+        <div class="mt-6">
             <h2 class="font-bold">Your Ideas:</h2>
             <ul class="grid grid-cols-2 gap-x-6 gap-y-4">
                 @foreach($ideas as $idea)
-                    <a href="/ideas/{{ $idea->id }}" class="card bg-black text-white w-96">
-                        <div class="card-body">
-                            <h2 class="card-title" >{{ $idea->description }}</h2>
-                        </div>
-                    </a>
+                    <x-idea-card href="/ideas/{{ $idea->id }}">
+                        {{ $idea->description }}
+                    </x-idea-card>
 {{--                    <a href="/ideas/{{ $idea->id }}" class="text-sm">{{ $idea->description }}</a> <br>--}}
                 @endforeach
             </ul>

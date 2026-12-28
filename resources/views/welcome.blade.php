@@ -13,7 +13,7 @@
                 </p>
                 <div class="flex flex-wrap justify-center gap-4">
                     <a href="/ideas/create" class="btn btn-primary">Create an Idea</a>
-                    <a href="/ideas" class="btn btn-outline">View Ideas</a>
+                    <a href="/ideas" class="btn btn-outline text-white border-white hover:bg-white hover:text-black">View Ideas</a>
                 </div>
             </div>
         </div>

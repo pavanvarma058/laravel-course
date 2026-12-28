@@ -23,7 +23,8 @@
             <li><a href="/ideas">Ideas</a></li>
         </ul>
     </div>
-    <div class="navbar-end">
-        <a class="btn btn-outline bg-white text-black hover:bg-gray-500">Register</a>
+    <div class="navbar-end gap-4">
+        <x-theme-toggle/>
+        <a class="btn btn-outline">Register</a>
     </div>
 </div>

@@ -1,7 +1,7 @@
 <x-layout title="About Us">
     <div class="mt-6 max-w-xl mx-auto">
         <h1 class="text-3xl font-bold">About Idea</h1>
-        <p class="mt-2 mb-6 text-gray-400">
+        <p class="mt-2 mb-6 opacity-70">
             Idea is a simple app for saving your ideas before you forget them.
             It's a practice project, built while learning Laravel.
         </p>

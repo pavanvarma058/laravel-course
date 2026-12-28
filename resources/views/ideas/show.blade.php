@@ -1,6 +1,5 @@
 <x-layout title="Idea">
-    <div class="mt-6 text-white">
-        <h2 class="font-bold">Your Idea</h2>
+    <div class="card bg-neutral p-6 text-neutral-content">
         <div>
             {{ $idea->description }}
         </div>
