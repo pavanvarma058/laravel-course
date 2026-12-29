@@ -5,23 +5,6 @@ use \Illuminate\Support\Facades\DB;
 use App\Models\Idea;
 use \App\Http\Controllers\IdeaController;
 
-//Route::get('/', function () {
-//    return view('welcome');
-//});
-
-//Route::view('/', 'welcome', [
-//    'greeting' => 'Hello',
-//    'person' => request('person', 'World'),
-//]);
-
-Route::view('/about', 'about', [
-//    'tasks' => [
-//        'Finish Laravel Course',
-//        'Built a project',
-//        'Add it to Resume',
-//    ]
-]);
-
 Route::view('/contact', 'contact');
 
 // index
@@ -106,3 +89,21 @@ Route::delete('/ideas/{idea}', [IdeaController::class, 'destroy']);
 //    Idea::truncate(); // delete's all of the rows
 //    return redirect('/ideas');
 //});
+
+
+//Route::get('/', function () {
+//    return view('welcome');
+//});
+
+//Route::view('/', 'welcome', [
+//    'greeting' => 'Hello',
+//    'person' => request('person', 'World'),
+//]);
+
+Route::view('/about', 'about', [
+//    'tasks' => [
+//        'Finish Laravel Course',
+//        'Built a project',
+//        'Add it to Resume',
+//    ]
+]);
