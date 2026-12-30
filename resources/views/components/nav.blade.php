@@ -11,6 +11,9 @@
                 <li><a href="/about">About Us</a></li>
                 <li><a href="/contact">Contact</a></li>
                 <li><a href="/ideas">Ideas</a></li>
+                @can('view-admin')
+                    <li><a href="/admin">Admin</a></li>
+                @endcan
             </ul>
         </div>
         <a class="btn btn-ghost text-xl" href="/">Idea</a>
@@ -21,6 +24,9 @@
             <li><a href="/about">About Us</a></li>
             <li><a href="/contact">Contact</a></li>
             <li><a href="/ideas">Ideas</a></li>
+            @can('view-admin')
+                <li><a href="/admin">Admin</a></li>
+            @endcan
         </ul>
     </div>
     <div class="navbar-end space-x-2">

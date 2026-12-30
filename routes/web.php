@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use \Illuminate\Support\Facades\DB;
 use App\Models\Idea;
 use \App\Http\Controllers\IdeaController;
+use \Illuminate\Support\Facades\Gate;
 
 Route::get('/', function () {return view('welcome');});
 Route::view('/contact', 'contact');
@@ -29,6 +30,13 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::delete('/logout', [SessionsController::class, 'destroy'])->middleware('auth')->name('logout');
+
+// Admin
+Route::get('/admin', function () {
+    Gate::authorize('view-admin');
+    return 'Private admin only area';
+});
+
 
 // Original Routes+controllers
 //Route::get('/ideas', function (){

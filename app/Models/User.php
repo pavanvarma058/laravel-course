@@ -31,6 +31,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
     // $user->ideas
     public function ideas(): HasMany
     {
