@@ -7,24 +7,28 @@ use \Illuminate\Support\Facades\DB;
 use App\Models\Idea;
 use \App\Http\Controllers\IdeaController;
 
+Route::get('/', function () {return view('welcome');});
 Route::view('/contact', 'contact');
+Route::view('/about', 'about');
 
 // index
-Route::get('/', function () {return view('welcome');});
-Route::get('/ideas', [IdeaController::class, 'index']);
-Route::get('/ideas/create', [IdeaController::class, 'create']);
-Route::post('/ideas', [IdeaController::class, 'store']);
-Route::get('/ideas/{idea}', [IdeaController::class, 'show']);
-Route::get('/ideas/{idea}/edit', [IdeaController::class, 'edit']);
-Route::patch('/ideas/{idea}', [IdeaController::class, 'update']);
-Route::delete('/ideas/{idea}', [IdeaController::class, 'destroy']);
+Route::get('/ideas', [IdeaController::class, 'index'])->middleware('auth')->name('ideas.index');
+Route::get('/ideas/create', [IdeaController::class, 'create'])->middleware('auth')->name('ideas.create');
+Route::post('/ideas', [IdeaController::class, 'store'])->middleware('auth')->name('ideas.store');
+Route::get('/ideas/{idea}', [IdeaController::class, 'show'])->name('ideas.show');
+Route::get('/ideas/{idea}/edit', [IdeaController::class, 'edit'])->name('ideas.edit');
+Route::patch('/ideas/{idea}', [IdeaController::class, 'update'])->name('ideas.update');
+Route::delete('/ideas/{idea}', [IdeaController::class, 'destroy'])->name('ideas.destroy');
 
-Route::get('/register', [RegisteredUserController::class, 'create']);
-Route::post('/register', [RegisteredUserController::class, 'store']);
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [RegisteredUserController::class, 'create']);
+    Route::post('/register', [RegisteredUserController::class, 'store']);
 
-Route::get('/login', [SessionsController::class, 'create']);
-Route::post('/login', [SessionsController::class, 'store']);
-Route::delete('/logout', [SessionsController::class, 'destroy']);
+    Route::get('/login', [SessionsController::class, 'create'])->name('login');
+    Route::post('/login', [SessionsController::class, 'store']);
+});
+
+Route::delete('/logout', [SessionsController::class, 'destroy'])->middleware('auth')->name('logout');
 
 // Original Routes+controllers
 //Route::get('/ideas', function (){
@@ -106,10 +110,10 @@ Route::delete('/logout', [SessionsController::class, 'destroy']);
 //    'person' => request('person', 'World'),
 //]);
 
-Route::view('/about', 'about', [
+//Route::view('/about', 'about', [
 //    'tasks' => [
 //        'Finish Laravel Course',
 //        'Built a project',
 //        'Add it to Resume',
 //    ]
-]);
+//]);

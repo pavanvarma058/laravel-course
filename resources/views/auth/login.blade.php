@@ -11,7 +11,7 @@
             <label class="label" for="password">Password</label>
             <input type="password" class="input" name="password" placeholder="Password" required/>
             <x-forms.error name="password"/>
-            
+
             <button class="btn btn-primary mt-4">Log In</button>
         </fieldset>
     </form>
