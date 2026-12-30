@@ -1,4 +1,4 @@
-<div class="navbar bg-base-100 shadow-sm">
+<div class="navbar bg-base-200">
     <div class="navbar-start">
         <div class="dropdown">
             <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
@@ -13,7 +13,7 @@
                 <li><a href="/ideas">Ideas</a></li>
             </ul>
         </div>
-        <a class="btn btn-ghost text-xl">Idea</a>
+        <a class="btn btn-ghost text-xl" href="/">Idea</a>
     </div>
     <div class="navbar-center hidden lg:flex">
         <ul class="menu menu-horizontal px-1">
@@ -23,8 +23,19 @@
             <li><a href="/ideas">Ideas</a></li>
         </ul>
     </div>
-    <div class="navbar-end gap-4">
+    <div class="navbar-end space-x-2">
         <x-theme-toggle/>
-        <a class="btn btn-outline">Register</a>
+        @guest
+            <a class="btn btn-primary" href="/register">Register</a>
+            <a class="btn btn-secondary" href="/login">Log In</a>
+        @endguest
+
+        @auth
+            <form method="POST" action="/logout">
+                @csrf
+                @method('DELETE')
+                <button class="btn btn-ghost">Log Out</button>
+            </form>
+        @endauth
     </div>
 </div>
