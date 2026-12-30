@@ -35,7 +35,7 @@ Route::middleware('guest')->group(function () {
 
 Route::delete('/logout', [SessionsController::class, 'destroy'])->middleware('auth')->name('logout');
 
-// Admin
+ // Admin
 Route::get('/admin', function () {
     Gate::authorize('view-admin');
 
