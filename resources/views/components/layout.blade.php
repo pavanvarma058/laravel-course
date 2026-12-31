@@ -11,15 +11,6 @@
         <title>{{ $title }}</title>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>
-            :root:has(input.theme-controller[value=dark]:checked) {
-                --color-base-100: #121212;
-                --color-base-200: #1e1e1e;
-                --color-base-300: #2a2a2a;
-                --color-base-content: #e5e5e5;
-                --color-neutral: #262626;
-                --color-neutral-content: #e5e5e5;
-            }
-
             nav > a{
                 color: white;
             }
